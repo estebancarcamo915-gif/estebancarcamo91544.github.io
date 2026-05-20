@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ECCOS Music Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --negro:  #0a0a0a;
+      --gris:   #141414;
+      --borde:  #2b2b2b;
+      --dorado: #d4a017;
+      --texto:  #bbbbbb;
+      --blanco: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--negro); color: var(--texto); font-family: 'Montserrat', sans-serif; }
+
+    /* MARQUESINA */
+    .marquesina { background: var(--gris); border-bottom: 1px solid var(--dorado); padding: 5px 0; font-size: .75rem; color: var(--dorado); }
+
+    /* HEADER */
+    header { background: var(--negro); border-bottom: 1px solid var(--borde); padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
+    .logo-nombre { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.8rem; letter-spacing: .2em; color: var(--blanco); display: flex; align-items: center; gap: 8px; }
+    .logo-raya { display: inline-block; width: 10px; height: 3px; background: var(--dorado); }
+    .logo-sub { font-family: 'Raleway', sans-serif; font-size: .55rem; letter-spacing: .5em; color: var(--blanco); border-top: 1px solid #555; border-bottom: 1px solid #555; padding: 3px 0; margin-top: 3px; margin-left: 18px; }
+    .logo-tag { font-size: .6rem; letter-spacing: .2em; color: #555; margin-left: 18px; margin-top: 2px; }
+    #btnMusica { background: transparent; border: 1px solid var(--borde); color: var(--texto); padding: 7px 14px; font-size: .72rem; cursor: pointer; transition: .2s; }
+    #btnMusica:hover { border-color: var(--dorado); color: var(--dorado); }
+    input[type=range] { -webkit-appearance: none; width: 65px; height: 2px; background: var(--borde); outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--dorado); cursor: pointer; }
+
+    /* NAVBAR */
+    .navbar { background: var(--gris) !important; border-bottom: 1px solid var(--borde); padding: 0 32px; position: sticky; top: 0; z-index: 999; }
+    .navbar .nav-link { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blanco) !important; padding: 16px 14px !important; transition: color .2s; cursor: pointer; }
+    .navbar .nav-link:hover { color: var(--dorado) !important; }
+    .dropdown-menu { background: var(--negro); border: 1px solid var(--dorado); border-radius: 0; padding: 6px 0; min-width: 190px; }
+    .dropdown-item { color: var(--texto); font-size: .82rem; padding: 9px 20px; display: flex; align-items: center; gap: 10px; transition: .18s; cursor: pointer; }
+    .dropdown-item:hover { background: var(--dorado); color: var(--negro); }
+
+    /* HERO */
+    .hero { position: relative; min-height: 88vh; overflow: hidden; display: flex; align-items: center; }
+    .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; pointer-events: none; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10,10,10,.95) 45%, rgba(10,10,10,.5)); }
+    .hero-content { position: relative; z-index: 2; padding: 60px; }
+    .hero-titulo { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: .95; color: var(--blanco); }
+    .hero-titulo span { color: var(--dorado); }
+    .hero-sub { font-size: .9rem; color: #777; line-height: 1.85; max-width: 400px; margin-top: 20px; }
+    .btn-dorado { display: inline-block; margin-top: 30px; background: var(--dorado); color: var(--negro); font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .78rem; letter-spacing: .15em; text-transform: uppercase; padding: 13px 32px; text-decoration: none; border: none; cursor: pointer; transition: .22s; }
+    .btn-dorado:hover { background: #f0c040; color: var(--negro); }
+    .btn-outline { background: transparent; border: 1px solid var(--dorado); color: var(--dorado); margin-left: 10px; }
+    .btn-outline:hover { background: var(--dorado); color: var(--negro); }
+
+    /* SECCIONES */
+    section { scroll-margin-top: 56px; }
+    .seccion { padding: 80px 60px; }
+    .seccion.oscura { background: var(--gris); }
+    .titulo { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blanco); }
+    .titulo span { color: var(--dorado); }
+    .linea { width: 40px; height: 2px; background: var(--dorado); margin: 8px 0 32px; }
+    .fi { opacity: 0; transform: translateY(22px); transition: .65s ease; }
+    .fi.on { opacity: 1; transform: translateY(0); }
+
+    /* QUIÉNES SOMOS */
+    .foto-perfil { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 3px solid var(--dorado); }
+
+    /* MISIÓN / VISIÓN */
+    .mv-card { background: var(--negro); border-top: 3px solid var(--dorado); padding: 32px 28px; height: 100%; }
+    .mv-card h4 { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dorado); margin-bottom: 14px; }
+    .mv-card p { font-size: .87rem; color: #777; line-height: 1.9; }
+
+    /* TABS DE PRODUCTOS */
+    .cat-tabs { display: flex; border-bottom: 1px solid var(--borde); margin-bottom: 36px; flex-wrap: wrap; }
+    .cat-tab { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #555; padding: 12px 22px; cursor: pointer; border-bottom: 2px solid transparent; transition: .22s; display: flex; align-items: center; gap: 7px; }
+    .cat-tab:hover { color: var(--blanco); }
+    .cat-tab.activo { color: var(--dorado); border-bottom-color: var(--dorado); }
+    .cat-panel { display: none; }
+    .cat-panel.activo { display: block; }
+
+    /* TARJETA PRODUCTO */
+    .prod-card { background: var(--gris); border: 1px solid var(--borde); overflow: hidden; transition: .28s; }
+    .prod-card:hover { border-color: var(--dorado); transform: translateY(-4px); }
+    .prod-card img { width: 100%; height: 175px; object-fit: cover; filter: grayscale(20%); transition: .3s; }
+    .prod-card:hover img { filter: grayscale(0%); }
+    .prod-info { padding: 16px 18px; }
+    .prod-tipo { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+    .prod-nombre { font-weight: 600; font-size: .87rem; color: var(--blanco); margin-bottom: 6px; }
+    .prod-precio { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.25rem; color: var(--dorado); }
+    .badge-p { display: inline-block; background: var(--dorado); color: var(--negro); font-size: .6rem; font-weight: 700; padding: 2px 7px; margin-bottom: 5px; }
+
+    /* PROVEEDORES */
+    .prov-card { background: var(--negro); border: 1px solid var(--borde); padding: 32px 24px; text-align: center; transition: .28s; }
+    .prov-card:hover { border-color: var(--dorado); transform: translateY(-3px); }
+    /*
+      LOGO DEL PROVEEDOR:
+      La imagen se muestra aquí. Para cambiarla, buscá la etiqueta
+      <img class="prov-logo-img"> de cada proveedor y cambiá el src.
+    */
+    .prov-logo-img { height: 52px; max-width: 150px; object-fit: contain; filter: brightness(0) invert(1); margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto; }
+    .prov-nombre { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.4rem; letter-spacing: .15em; color: var(--dorado); margin-bottom: 4px; }
+    .prov-pais { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #555; margin-bottom: 12px; }
+    .prov-desc { font-size: .82rem; color: #666; line-height: 1.75; }
+    .btn-prov { margin-top: 16px; width: 100%; background: transparent; border: 1px solid var(--dorado); color: var(--dorado); font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; padding: 8px; cursor: pointer; transition: .22s; }
+    .btn-prov:hover { background: var(--dorado); color: var(--negro); }
+
+    /* CLIENTES */
+    .cte-card { background: var(--negro); border: 1px solid var(--borde); padding: 26px; transition: .25s; }
+    .cte-card:hover { border-color: var(--dorado); }
+    .cte-icono { width: 56px; height: 56px; border-radius: 50%; background: var(--gris); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--dorado); margin-bottom: 14px; }
+    .cte-nombre { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .9rem; color: var(--blanco); }
+    .cte-rol { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dorado); margin-bottom: 10px; }
+    .estrellas { color: var(--dorado); font-size: .8rem; margin-bottom: 10px; }
+    .cte-texto { font-size: .83rem; color: #666; line-height: 1.8; }
+    .cte-extra { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .cte-extra.abierto { max-height: 200px; }
+    .cte-extra-inner { border-top: 1px solid var(--borde); margin-top: 12px; padding-top: 12px; font-size: .82rem; color: #666; line-height: 1.8; }
+    .btn-ver-mas { background: none; border: none; color: var(--dorado); font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; padding: 0; margin-top: 12px; }
+
+    /* CONTACTO */
+    .cto-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+    .cto-icono { width: 40px; height: 40px; min-width: 40px; background: rgba(212,160,23,.07); border: 1px solid rgba(212,160,23,.2); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--dorado); }
+    .cto-item h6 { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .82rem; color: var(--blanco); margin-bottom: 2px; }
+    .cto-item p, .cto-item a { font-size: .84rem; color: #666; text-decoration: none; }
+    .cto-item a:hover { color: var(--dorado); }
+    .redes a { font-size: 1.35rem; color: #444; margin-right: 14px; transition: .2s; display: inline-block; }
+    .redes a:hover { color: var(--dorado); transform: translateY(-2px); }
+    .mapa-wrap { border: 1px solid var(--borde); overflow: hidden; }
+
+    /* FOOTER */
+    footer { background: #060606; border-top: 1px solid var(--borde); padding: 32px 60px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-lema { font-family: 'Raleway', sans-serif; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dorado); }
+    .footer-lema small { display: block; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: .68rem; color: #333; letter-spacing: .03em; margin-top: 5px; }
+    .footer-redes a { font-size: 1.2rem; color: #333; margin-left: 14px; transition: .2s; display: inline-block; }
+    .footer-redes a:hover { color: var(--dorado); transform: translateY(-2px); }
+
+    /* MODAL */
+    .modal-content { background: var(--gris); border: 1px solid var(--dorado); border-radius: 0; color: var(--texto); }
+    .modal-header { background: var(--negro); border-bottom: 1px solid var(--borde); }
+    .modal-title { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.2rem; letter-spacing: .12em; color: var(--dorado); text-transform: uppercase; }
+    .btn-close { filter: invert(1); }
+    .modal-body { padding: 28px; }
+    .prov-m-nombre { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 2rem; letter-spacing: .15em; color: var(--dorado); }
+    .prov-m-pais { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: #555; margin-bottom: 16px; }
+    .prov-m-desc { font-size: .87rem; color: #777; line-height: 1.9; }
+    .prov-m-prods { margin-top: 18px; }
+    .prov-m-prods h6 { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dorado); margin-bottom: 10px; }
+    .prov-m-badge { display: inline-block; border: 1px solid #2a2a2a; color: #666; font-size: .74rem; padding: 3px 10px; margin: 3px 3px 0 0; }
+  </style>
+</head>
+<body>
+
+<!-- MARQUESINA -->
+<div class="marquesina">
+  <marquee scrollamount="4">
+    Carné: 0900-26-2305 &nbsp;|&nbsp; Esteban André Cárcamo Santos &nbsp;|&nbsp;
+    ECCOS Music Store — Feel the Sound. &nbsp;|&nbsp;
+    🎸 Guitarras · 🎹 Teclados · 🥁 Baterías · 🔊 Audio · 🎧 Accesorios &nbsp;|&nbsp;
+    📍 Ciudad de Guatemala &nbsp;·&nbsp; ✉ info@eccosmusicstore.gt &nbsp;|&nbsp;
+  </marquee>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <div class="logo-nombre">
+      <span class="logo-raya"></span>ECCOS
+    </div>
+    <div class="logo-sub">MUSIC STORE</div>
+    <div class="logo-tag">Feel the Sound.</div>
+  </div>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button id="btnMusica"><i class="bi bi-music-note-beamed"></i> Música</button>
+    <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.18"/>
+    <span style="font-size:.62rem; color:#444;">VOL</span>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid">
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list" style="color:var(--dorado); font-size:1.5rem;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link" onclick="irA('quienes')">Quiénes Somos</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Acerca De</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" onclick="irA('mision')"><i class="bi bi-bullseye"></i>Misión</a></li>
+            <li><a class="dropdown-item" onclick="irA('mision')"><i class="bi bi-eye"></i>Visión</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Productos</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" onclick="irTab('guitars')"><i class="bi bi-music-note-beamed"></i>Guitarras</a></li>
+            <li><a class="dropdown-item" onclick="irTab('keyboards')"><i class="bi bi-music-note-list"></i>Teclados</a></li>
+            <li><a class="dropdown-item" onclick="irTab('drums')"><i class="bi bi-circle-half"></i>Baterías</a></li>
+            <li><a class="dropdown-item" onclick="irTab('audio')"><i class="bi bi-speaker-fill"></i>Audio</a></li>
+            <li><a class="dropdown-item" onclick="irTab('accessories')"><i class="bi bi-headphones"></i>Accesorios</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Proveedores</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" onclick="irProv('gibson')"><i class="bi bi-award"></i>Gibson</a></li>
+            <li><a class="dropdown-item" onclick="irProv('yamaha')"><i class="bi bi-award"></i>Yamaha</a></li>
+            <li><a class="dropdown-item" onclick="irProv('fender')"><i class="bi bi-award"></i>Fender</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Clientes</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" onclick="irA('clientes')"><i class="bi bi-person"></i>Carlos Mendoza</a></li>
+            <li><a class="dropdown-item" onclick="irA('clientes')"><i class="bi bi-person"></i>Ana Rodríguez</a></li>
+            <li><a class="dropdown-item" onclick="irA('clientes')"><i class="bi bi-person"></i>Luis Pérez</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Contáctenos</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" onclick="irA('contacto')"><i class="bi bi-geo-alt"></i>Dirección</a></li>
+            <li><a class="dropdown-item" onclick="irA('contacto')"><i class="bi bi-telephone"></i>Teléfono</a></li>
+            <li><a class="dropdown-item" onclick="irA('contacto')"><i class="bi bi-envelope"></i>E-mail</a></li>
+            <li><a class="dropdown-item" onclick="irA('contacto')"><i class="bi bi-map"></i>Mapa</a></li>
+            <li><a class="dropdown-item" onclick="irA('contacto')"><i class="bi bi-share"></i>Redes Sociales</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- AUDIO -->
+<audio id="audioFondo" loop>
+  <source src="music.mp3" type="audio/mp3"/>
+</audio>
+
+<!-- HERO -->
+<div class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="guitar_video.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fi">
+    <p style="font-size:.68rem; letter-spacing:.4em; color:var(--dorado); text-transform:uppercase; margin-bottom:16px;">Guatemala City — Tienda de Instrumentos</p>
+    <div class="hero-titulo">FEEL<br>THE <span>SOUND</span></div>
+    <p class="hero-sub">Instrumentos profesionales para músicos de todos los niveles. Guitarras, teclados, baterías, audio y más.</p>
+    <div>
+      <a class="btn-dorado" onclick="irA('productos')">Ver Productos</a>
+      <a class="btn-dorado btn-outline" onclick="irA('contacto')">Contáctenos</a>
+    </div>
+  </div>
+</div>
+
+<!-- QUIÉNES SOMOS -->
+<section id="quienes">
+  <div class="seccion fi">
+    <div class="row align-items-center g-5">
+      <div class="col-md-3 text-center">
+        <!--
+          MI FOTO
+        -->
+        <img src="fotoperfil.jpg"
+             alt="Foto" class="foto-perfil"/>
+        <p style="margin-top:14px; font-weight:600; color:var(--blanco); font-size:.87rem;">Esteban André Cárcamo Santos</p>
+        <p style="font-size:.68rem; color:var(--dorado); letter-spacing:.1em; text-transform:uppercase;">Fundador &amp; Director</p>
+      </div>
+      <div class="col-md-9">
+        <p class="titulo">Quiénes <span>Somos</span></p>
+        <div class="linea"></div>
+        <p style="color:#777; line-height:1.9; font-size:.9rem;"><strong style="color:var(--blanco);">ECCOS Music Store</strong> nació de la pasión por la música y el deseo de acercar instrumentos de calidad a los músicos guatemaltecos. Somos una tienda especializada en guitarras, teclados, baterías, equipos de audio y accesorios para músicos de todos los niveles.</p>
+        <p style="color:#777; line-height:1.9; font-size:.9rem; margin-top:12px;">Nuestro equipo está formado por músicos que entienden las necesidades de cada artista. En ECCOS no solo vendemos instrumentos: compartimos una experiencia musical. <em style="color:var(--dorado);">Feel the Sound.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISIÓN Y VISIÓN -->
+<section id="mision">
+  <div class="seccion oscura fi">
+    <p class="titulo">Acerca <span>De</span></p>
+    <div class="linea"></div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="mv-card">
+          <h4><i class="bi bi-bullseye me-2"></i>Misión</h4>
+          <p>Proveer a músicos guatemaltecos instrumentos y accesorios de alta calidad, con atención personalizada, precios accesibles y asesoría experta para que cada persona encuentre el instrumento ideal para expresar su arte.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="mv-card">
+          <h4><i class="bi bi-eye me-2"></i>Visión</h4>
+          <p>Ser la tienda de instrumentos más reconocida de Guatemala y expandirnos a nivel centroamericano, siendo el aliado de músicos, bandas, escuelas y academias de música de la región.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="seccion fi">
+    <p class="titulo">Nuestros <span>Productos</span></p>
+    <div class="linea"></div>
+
+    <div class="cat-tabs">
+      <div class="cat-tab activo" data-cat="guitars"     onclick="cambiarTab('guitars')">    <i class="bi bi-music-note-beamed"></i>Guitarras</div>
+      <div class="cat-tab"        data-cat="keyboards"   onclick="cambiarTab('keyboards')">  <i class="bi bi-music-note-list"></i>Teclados</div>
+      <div class="cat-tab"        data-cat="drums"       onclick="cambiarTab('drums')">      <i class="bi bi-circle-half"></i>Baterías</div>
+      <div class="cat-tab"        data-cat="audio"       onclick="cambiarTab('audio')">      <i class="bi bi-speaker-fill"></i>Audio</div>
+      <div class="cat-tab"        data-cat="accessories" onclick="cambiarTab('accessories')"><i class="bi bi-headphones"></i>Accesorios</div>
+    </div>
+
+    <!-- GUITARRAS -->
+    <div class="cat-panel activo" id="panel-guitars">
+      <div class="row g-4">
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Guitarra1.webp" alt="Les Paul"/>
+          <div class="prod-info"><div class="prod-tipo">Guitarra Electrica</div><div class="prod-nombre">Gibson Les Paul Standard</div><div class="prod-precio">Q 4,500</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Guitarra2.jpg" alt="Stratocaster"/>
+          <div class="prod-info"><div class="prod-tipo">Guitarra Electrica</div><div class="prod-nombre">Fender Stratocaster Player</div><div class="prod-precio">Q 3,800</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Guitarra3.webp" alt="Acústica"/>
+          <div class="prod-info"><div class="prod-tipo">Guitarra Acústica</div><div class="prod-nombre">Taylor 214ce Auditorium</div><div class="prod-precio">Q 5,200</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Guitarra4.webp" alt="Bass"/>
+          <div class="prod-info"><div class="badge-p">Nuevo</div><div class="prod-tipo">Bajo</div><div class="prod-nombre">Fender Jazz Bass MX</div><div class="prod-precio">Q 3,200</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- TECLADOS -->
+    <div class="cat-panel" id="panel-keyboards">
+      <div class="row g-4">
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Piano11.jpg" alt="Piano"/>
+          <div class="prod-info"><div class="prod-tipo">Piano Digital</div><div class="prod-nombre">Yamaha P-145 88 Teclas</div><div class="prod-precio">Q 3,200</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Piano2.webp" alt="Sintetizador"/>
+          <div class="prod-info"><div class="badge-p">Popular</div><div class="prod-tipo">Sintetizador</div><div class="prod-nombre">Roland JUNO-DS61</div><div class="prod-precio">Q 5,900</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Piano3.jpg" alt="MIDI"/>
+          <div class="prod-info"><div class="prod-tipo">MIDI Controlador</div><div class="prod-nombre">Arturia KeyLab 49 MkII</div><div class="prod-precio">Q 2,400</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Piano44.webp" alt="Órgano"/>
+          <div class="prod-info"><div class="prod-tipo">Organo Digital</div><div class="prod-nombre">Hammond SK1-73</div><div class="prod-precio">Q 8,700</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- BATERÍAS -->
+    <div class="cat-panel" id="panel-drums">
+      <div class="row g-4">
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Bateria1.png" alt="Batería"/>
+          <div class="prod-info"><div class="prod-tipo">Kit de Batería Acustica</div><div class="prod-nombre">Pearl Export EXX 5 piezas</div><div class="prod-precio">Q 6,800</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Bateria2.jpg" alt="E-Drums"/>
+          <div class="prod-info"><div class="badge-p">Nuevo</div><div class="prod-tipo">Batería Electrónica</div><div class="prod-nombre">Roland TD-17KVX2</div><div class="prod-precio">Q 12,500</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Bateria3.jpg" alt="Cajón"/>
+          <div class="prod-info"><div class="prod-tipo">Percusión</div><div class="prod-nombre">Cajón Peruano LP Aspire</div><div class="prod-precio">Q 850</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Bateria4.jpg" alt="Baquetas"/>
+          <div class="prod-info"><div class="prod-tipo">Accesorios</div><div class="prod-nombre">Vic Firth 5A American Classic</div><div class="prod-precio">Q 120</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="cat-panel" id="panel-audio">
+      <div class="row g-4">
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Audio1.0.jpg" alt="Speaker"/>
+          <div class="prod-info"><div class="prod-tipo">PA Speaker</div><div class="prod-nombre">QSC K12.2 1000W Activo</div><div class="prod-precio">Q 7,200</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Audio11.jpg" alt="Micrófono"/>
+          <div class="prod-info"><div class="badge-p">Popular</div><div class="prod-tipo">Micrófono</div><div class="prod-nombre">Shure SM58 Vocal Dynamic</div><div class="prod-precio">Q 950</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Audio3.jpg" alt="Interfaz"/>
+          <div class="prod-info"><div class="prod-tipo">Interfaz de Audio</div><div class="prod-nombre">Focusrite Scarlett 2i2 4ta Gen</div><div class="prod-precio">Q 1,350</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="Audio4.jpg" alt="Mixer"/>
+          <div class="prod-info"><div class="prod-tipo">Consola de Mezcla</div><div class="prod-nombre">Yamaha MG12XU 12 canales</div><div class="prod-precio">Q 2,800</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ACCESORIOS -->
+    <div class="cat-panel" id="panel-accessories">
+      <div class="row g-4">
+        <div class="col-md-3"><div class="prod-card">
+          <img src="acces1.jpg" alt="Audífonos"/>
+          <div class="prod-info"><div class="prod-tipo">Audífonos</div><div class="prod-nombre">Audio-Technica ATH-M50x</div><div class="prod-precio">Q 1,100</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="acces2.jpg" alt="Cables"/>
+          <div class="prod-info"><div class="prod-tipo">Cables</div><div class="prod-nombre">Pack 3 cables XLR Mogami</div><div class="prod-precio">Q 280</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="acces3.jpg" alt="Afinador"/>
+          <div class="prod-info"><div class="prod-tipo">Tuner</div><div class="prod-nombre">Korg CA-50 Chromatic Tuner</div><div class="prod-precio">Q 145</div></div>
+        </div></div>
+        <div class="col-md-3"><div class="prod-card">
+          <img src="acces4.jpg" alt="Cuerdas"/>
+          <div class="prod-info"><div class="badge-p">Más vendido</div><div class="prod-tipo">Strings</div><div class="prod-nombre">Ernie Ball Regular Slinky</div><div class="prod-precio">Q 65</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVEEDORES -->
+<section id="proveedores">
+  <div class="seccion oscura fi">
+    <p class="titulo">Nuestros <span>Proveedores</span></p>
+    <div class="linea"></div>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="prov-card">
+          <!--
+            LOGO GIBSON
+          -->
+          <img class="prov-logo-img"
+               src="Gibson-Logo-WHITE.png"
+               alt="Gibson"
+               onerror="this.style.display='none'"/>
+          <div class="prov-nombre">GIBSON</div>
+          <div class="prov-pais">Nashville, Tennessee — EE.UU.</div>
+          <p class="prov-desc">Fabricante legendario de guitarras eléctricas y acústicas desde 1902. Hogar de la Les Paul y la SG.</p>
+          <button class="btn-prov" onclick="abrirModal('gibson')" data-bs-toggle="modal" data-bs-target="#modalProv">
+            Ver información completa <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="prov-card">
+          <!--
+            LOGO YAMAHA
+          -->
+          <img class="prov-logo-img"
+               src="Yamaha-Logo-No-Background.png"
+               alt="Yamaha"
+               onerror="this.style.display='none'"/>
+          <div class="prov-nombre">YAMAHA</div>
+          <div class="prov-pais">Hamamatsu — Japón</div>
+          <p class="prov-desc">Líder mundial en instrumentos: pianos, sintetizadores, baterías electrónicas y equipos de audio.</p>
+          <button class="btn-prov" onclick="abrirModal('yamaha')" data-bs-toggle="modal" data-bs-target="#modalProv">
+            Ver información completa <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="prov-card">
+          <!--
+            LOGO FENDER
+          -->
+          <img class="prov-logo-img"
+               src="fender.png"
+               alt="Fender"
+               onerror="this.style.display='none'"/>
+          <div class="prov-nombre">FENDER</div>
+          <div class="prov-pais">Scottsdale, Arizona — EE.UU.</div>
+          <p class="prov-desc">Icónico fabricante de la Stratocaster, Telecaster y Jazz Bass. Referente del rock y blues desde 1946.</p>
+          <button class="btn-prov" onclick="abrirModal('fender')" data-bs-toggle="modal" data-bs-target="#modalProv">
+            Ver información completa <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes">
+  <div class="seccion fi">
+    <p class="titulo">Nuestros <span>Clientes</span></p>
+    <div class="linea"></div>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="cte-card">
+          <div class="cte-icono"><i class="bi bi-person-fill"></i></div>
+          <div class="cte-nombre">Carlos Mendoza</div>
+          <div class="cte-rol">Guitarrista Profesional</div>
+          <div class="estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="cte-texto">"La mejor tienda de Guatemala, increíble atención y calidad en cada instrumento."</p>
+          <div class="cte-extra" id="det1">
+            <div class="cte-extra-inner">Carlos lleva 5 años siendo cliente de ECCOS. Adquirió una Gibson Les Paul Standard y amplificador Marshall. Toca en la banda <strong style="color:var(--dorado);">Zona Norte</strong>.</div>
+          </div>
+          <button class="btn-ver-mas" onclick="verMas('det1', this)">Ver más <i class="bi bi-chevron-down"></i></button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="cte-card">
+          <div class="cte-icono"><i class="bi bi-person-fill"></i></div>
+          <div class="cte-nombre">Ana Rodríguez</div>
+          <div class="cte-rol">Profesora de Música</div>
+          <div class="estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p class="cte-texto">"Excelentes precios y calidad garantizada. Equipé toda mi academia aquí."</p>
+          <div class="cte-extra" id="det2">
+            <div class="cte-extra-inner">Ana es directora de la <strong style="color:var(--dorado);">Academia Ritmo &amp; Melodía</strong>. Adquirió 8 teclados Yamaha y sistema de sonido completo. Cliente desde 2021.</div>
+          </div>
+          <button class="btn-ver-mas" onclick="verMas('det2', this)">Ver más <i class="bi bi-chevron-down"></i></button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="cte-card">
+          <div class="cte-icono"><i class="bi bi-person-fill"></i></div>
+          <div class="cte-nombre">Luis Pérez</div>
+          <div class="cte-rol">Estudiante de Conservatorio</div>
+          <div class="estrellas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="cte-texto">"Encontré exactamente lo que buscaba. El personal te asesora muy bien."</p>
+          <div class="cte-extra" id="det3">
+            <div class="cte-extra-inner">Luis estudia en el <strong style="color:var(--dorado);">Conservatorio Nacional de Música</strong>. Compró su violín Cremona y accesorios. Destaca la asesoría personalizada del equipo.</div>
+          </div>
+          <button class="btn-ver-mas" onclick="verMas('det3', this)">Ver más <i class="bi bi-chevron-down"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="seccion oscura fi">
+    <p class="titulo">Contácte<span>nos</span></p>
+    <div class="linea"></div>
+    <div class="row g-5">
+      <div class="col-md-5">
+        <div class="cto-item">
+          <div class="cto-icono"><i class="bi bi-geo-alt-fill"></i></div>
+          <div><h6>Dirección</h6><p>6a Avenida 5-55, Zona 1<br>Ciudad de Guatemala</p></div>
+        </div>
+        <div class="cto-item">
+          <div class="cto-icono"><i class="bi bi-telephone-fill"></i></div>
+          <div><h6>Teléfono</h6><p>+502 2222-3333</p></div>
+        </div>
+        <div class="cto-item">
+          <div class="cto-icono"><i class="bi bi-envelope-fill"></i></div>
+          <div><h6>E-mail</h6><a href="mailto:info@eccosmusicstore.gt">info@eccosmusicstore.gt</a></div>
+        </div>
+        <div class="cto-item">
+          <div class="cto-icono"><i class="bi bi-share-fill"></i></div>
+          <div>
+            <h6>Redes Sociales</h6>
+            <div class="redes" style="margin-top:10px;">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-tiktok"></i></a>
+              <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <div class="mapa-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.024!2d-90.51475!3d14.64072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85890a1670e5df31%3A0x37cf5d3f7c8ec5d1!2sZona%201%2C%20Ciudad%20de%20Guatemala!5e0!3m2!1ses!2sgt!4v1700000000000"
+            width="100%" height="320" style="border:0;display:block;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Mapa ECCOS"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-lema">
+    Universidad Mariano Gálvez de Guatemala
+    <small>"Integridad, Excelencia y Servicio" &nbsp;·&nbsp; &copy; 2025 ECCOS Music Store — Esteban André Cárcamo Santos</small>
+  </div>
+  <div class="footer-redes">
+    <a href="#"><i class="bi bi-facebook"></i></a>
+    <a href="#"><i class="bi bi-instagram"></i></a>
+    <a href="#"><i class="bi bi-tiktok"></i></a>
+    <a href="#"><i class="bi bi-youtube"></i></a>
+  </div>
+</footer>
+
+<!-- MODAL PROVEEDOR -->
+<div class="modal fade" id="modalProv" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitulo">Proveedor</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalCuerpo"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+  /* ─────────────────────────────────────────────────────
+     NAVEGACIÓN
+ ───────────────────── */
+  function irA(id) {
+    setTimeout(function() {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+  }
+
+  function irTab(cat) {
+    cambiarTab(cat);
+    setTimeout(function() {
+      var el = document.getElementById('productos');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+  }
+
+  function irProv(id) {
+    abrirModal(id);
+    setTimeout(function() {
+      var modal = new bootstrap.Modal(document.getElementById('modalProv'));
+      modal.show();
+    }, 150);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     TABS DE PRODUCTOS
+  ───────────────────────────────────────────────────── */
+  function cambiarTab(cat) {
+    var tabs   = document.querySelectorAll('.cat-tab');
+    var panels = document.querySelectorAll('.cat-panel');
+    for (var i = 0; i < tabs.length; i++)   tabs[i].classList.remove('activo');
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove('activo');
+    document.querySelector('.cat-tab[data-cat="' + cat + '"]').classList.add('activo');
+    document.getElementById('panel-' + cat).classList.add('activo');
+  }
+
+  /* ─────────────────────────────────────────────────────
+     VER MÁS / VER MENOS en clientes
+  ───────────────────────────────────────────────────── */
+  function verMas(id, btn) {
+    var el = document.getElementById(id);
+    var abierto = el.classList.toggle('abierto');
+    btn.innerHTML = abierto
+      ? 'Ver menos <i class="bi bi-chevron-up"></i>'
+      : 'Ver más <i class="bi bi-chevron-down"></i>';
+  }
+
+  /* ─────────────────────────────────────────────────────
+     MODAL PROVEEDORES
+  ───────────────────────────────────────────────────── */
+  var provData = {
+    gibson: {
+      nombre: 'GIBSON', ano: '1902', pais: 'Nashville, Tennessee — EE.UU.',
+      web: 'https://www.gibson.com',
+      desc: 'Gibson es uno de los fabricantes de guitarras más reconocidos del mundo. Fundada en 1902 por Orville Gibson, es responsable de instrumentos icónicos como la Les Paul, la SG, la ES-335 y la J-45 acústica. Sus guitarras han sido tocadas por Jimmy Page, Slash y B.B. King.',
+      prods: ['Les Paul Standard', 'SG Standard', 'ES-335 Semi-Hollow', 'J-45 Acoustic', 'Flying V', 'Explorer']
+    },
+    yamaha: {
+      nombre: 'YAMAHA', ano: '1887', pais: 'Hamamatsu, Shizuoka — Japón',
+      web: 'https://www.yamaha.com',
+      desc: 'Yamaha Corporation es el fabricante de instrumentos musicales más grande del mundo. Fundada en 1887, produce pianos, sintetizadores, guitarras, baterías electrónicas y equipos de audio profesional reconocidos por su calidad e innovación.',
+      prods: ['Piano P-145', 'Sintetizador MODX8+', 'Batería DTX10', 'Mixer MG12XU', 'Guitarra Pacifica', 'Saxofón YAS-280']
+    },
+    fender: {
+      nombre: 'FENDER', ano: '1946', pais: 'Scottsdale, Arizona — EE.UU.',
+      web: 'https://www.fender.com',
+      desc: 'Fender fue fundada por Leo Fender en 1946. Es responsable de las guitarras más icónicas de la historia: la Telecaster (1950) y la Stratocaster (1954), además del Jazz Bass y Precision Bass. Favoritos de Jimi Hendrix, Eric Clapton y Kurt Cobain.',
+      prods: ['Stratocaster Player', 'Telecaster American Pro II', 'Jazz Bass MX', 'Precision Bass', 'Blues Junior Amp', 'Acoustic CD-60S']
+    }
+  };
+
+  function abrirModal(id) {
+    var p = provData[id];
+    document.getElementById('modalTitulo').textContent = p.nombre;
+    var badges = '';
+    for (var i = 0; i < p.prods.length; i++) {
+      badges += '<span class="prov-m-badge">' + p.prods[i] + '</span>';
+    }
+    document.getElementById('modalCuerpo').innerHTML =
+      '<div class="row g-4">' +
+        '<div class="col-md-4 text-center" style="border-right:1px solid #222; padding-right:24px;">' +
+          '<div class="prov-m-nombre">' + p.nombre + '</div>' +
+          '<div class="prov-m-pais">' + p.pais + '</div>' +
+          '<p style="font-size:.7rem; color:#444;">Fundada en <span style="color:var(--dorado);">' + p.ano + '</span></p>' +
+          '<a href="' + p.web + '" target="_blank" style="font-size:.72rem; color:var(--dorado);">Visitar sitio oficial <i class="bi bi-box-arrow-up-right"></i></a>' +
+        '</div>' +
+        '<div class="col-md-8">' +
+          '<p class="prov-m-desc">' + p.desc + '</p>' +
+          '<div class="prov-m-prods"><h6>Productos en ECCOS</h6>' + badges + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ─────────────────────────────────────────────────────
+     MÚSICA DE FONDO
+  ───────────────────────────────────────────────────── */
+  var audio   = document.getElementById('audioFondo');
+  var btnMus  = document.getElementById('btnMusica');
+  var slider  = document.getElementById('volSlider');
+  var playing = false;
+  audio.volume = 0.18;
+
+  btnMus.addEventListener('click', function() {
+    if (playing) {
+      audio.pause();
+      btnMus.innerHTML = '<i class="bi bi-music-note-beamed"></i> Música';
+    } else {
+      audio.play().catch(function(){});
+      btnMus.innerHTML = '<i class="bi bi-pause-fill"></i> Pausar';
+    }
+    playing = !playing;
+  });
+
+  slider.addEventListener('input', function() {
+    audio.volume = parseFloat(slider.value);
+  });
+
+  /* ─────────────────────────────────────────────────────
+     FADE-IN AL SCROLL
+  ───────────────────────────────────────────────────── */
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('on');
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fi').forEach(function(el) {
+    observer.observe(el);
+  });
+
+</script>
+</body>
+</html>
